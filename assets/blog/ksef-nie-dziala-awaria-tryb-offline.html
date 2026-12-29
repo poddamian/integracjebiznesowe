@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KSeF nie działa? Sprawdź w 5 minut, czy to awaria, czy problem u Ciebie. Terminy dosłania faktur w trybie offline24 i po awarii, kody QR i przykłady.">
+<meta name="keywords" content="ksef nie działa, ksef awaria, ksef problemy, ksef problem z logowaniem, tryb offline24, tryb awaryjny ksef, latarnia ksef">
+<meta property="og:title" content="KSeF nie działa? Tryb offline24, awaria i co robić krok po kroku">
+<meta property="og:description" content="Status KSeF, tryb offline24, awaria i terminy dosłania faktur. Co robić krok po kroku.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://integracjebiznesowe.pl/blog/ksef-nie-dziala-awaria-tryb-offline">
+<meta property="og:image" content="https://integracjebiznesowe.pl/picture/og-image.png">
+<link rel="canonical" href="https://integracjebiznesowe.pl/blog/ksef-nie-dziala-awaria-tryb-offline">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "KSeF nie działa? Tryb offline24, awaria i co robić krok po kroku",
+      "description": "KSeF nie działa? Sprawdź w 5 minut, czy to awaria, czy problem u Ciebie. Terminy dosłania faktur w trybie offline24 i po awarii, kody QR i przykłady.",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Person",
+        "name": "Damian Podbielski"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Integracje Biznesowe",
+        "url": "https://integracjebiznesowe.pl/"
+      },
+      "mainEntityOfPage": "https://integracjebiznesowe.pl/blog/ksef-nie-dziala-awaria-tryb-offline",
+      "keywords": "ksef nie działa, ksef awaria, ksef problemy, ksef problem z logowaniem, tryb offline24, tryb awaryjny ksef, latarnia ksef",
+      "inLanguage": "pl-PL"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Co zrobić, gdy KSeF nie działa, a muszę wystawić fakturę?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wystaw ją w trybie offline24 i doślij do KSeF najpóźniej następnego dnia roboczego. Nie potrzebujesz do tego komunikatu o awarii ani dowodu, że nie masz internetu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gdzie sprawdzić, czy KSeF ma awarię?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "W Latarni KSeF, w komunikatach technicznych na ksef.podatki.gov.pl i w Biuletynie Informacji Publicznej Ministerstwa Finansów. Tryb awaryjny zaczyna się dopiero od oficjalnego komunikatu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ile mam czasu na dosłanie faktury po awarii KSeF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "7 dni roboczych od zakończenia awarii. Jeśli w tym czasie ministerstwo ogłosi kolejną awarię, termin liczysz od końca tej kolejnej."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czym różni się tryb offline24 od trybu awaryjnego?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Offline24 wybierasz sam i masz czas do następnego dnia roboczego. Tryb awaryjny działa tylko po ogłoszeniu awarii przez ministerstwo i daje 7 dni roboczych od jej zakończenia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy do wystawiania faktur offline potrzebny jest certyfikat KSeF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak, jeśli wydajesz fakturę przed dosłaniem jej do KSeF. Drugi kod QR na takiej fakturze wymaga certyfikatu KSeF typu 2. Wygeneruj go wcześniej, bo podczas awarii tego nie zrobisz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy po awarii całkowitej trzeba dosłać faktury do KSeF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nie. Faktur wystawionych w czasie awarii całkowitej nie przesyła się do KSeF. Możesz je wystawić na papierze albo w zwykłym PDF."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<title>KSeF nie działa? Tryb offline24, awaria i co robić krok po kroku | Integracje Biznesowe</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;--bg2:#f4f6fb;--surface:#f0f3fa;--surface2:#e8edf7;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.13);
+  --lime:#c8f135;--lime-dim:rgba(200,241,53,0.28);--lime-text:#4d6a00;
+  --text:#141623;--text2:#4a5577;--text3:#8896b8;
+  --radius:14px;--radius-sm:8px;--radius-lg:20px;
+  --font-display:'Plus Jakarta Sans',sans-serif;--font-body:'Inter',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg2);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,0,0,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.04) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse 100% 60% at 50% 0%,black,transparent);mask-image:radial-gradient(ellipse 100% 60% at 50% 0%,black,transparent)}
+section{position:relative;z-index:1}
+.container{max-width:760px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:68px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 max(24px,calc((100vw - 1000px)/2));transition:background .3s}
+nav.scrolled{background:rgba(255,255,255,.98)}
+.nav-logo{font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:32px;flex-shrink:0}
+.nav-logo-dot{width:28px;height:28px;border-radius:8px;background:var(--lime);display:flex;align-items:center;justify-content:center;font-size:15px}
+.nav-logo span{color:var(--lime-text)}
+.nav-links{display:flex;align-items:center;gap:4px;flex:1}
+.nav-link{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:var(--radius-sm);transition:all .2s}
+.nav-link:hover{color:var(--text);background:var(--surface2)}
+.btn-nav{background:var(--lime);color:#141623;border:none;border-radius:var(--radius-sm);padding:10px 22px;font-family:var(--font-body);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none;margin-left:auto;white-space:nowrap}
+.btn-nav:hover{transform:translateY(-1px);box-shadow:0 0 30px rgba(200,241,53,.3)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:5px;margin-left:auto}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(20px);z-index:999;padding:32px 24px;flex-direction:column;gap:8px}
+.mobile-menu.open{display:flex}
+.mobile-link{color:var(--text2);text-decoration:none;font-size:17px;font-weight:500;padding:12px 16px;border-radius:var(--radius);transition:all .2s}
+.mobile-link:hover{color:var(--text);background:var(--surface2)}
+@media(max-width:760px){.nav-links{display:none}.hamburger{display:flex}.btn-nav{display:none}}
+.article-header{padding:150px 0 40px;background:var(--bg);position:relative;z-index:1}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--text2);text-decoration:none;font-size:13px;font-weight:600;margin-bottom:28px;transition:color .2s}
+.back-link:hover{color:var(--lime-text)}
+.article-tag{display:inline-flex;align-items:center;gap:6px;background:var(--lime-dim);border:1px solid rgba(200,241,53,.2);color:var(--lime-text);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:20px}
+.article-title{font-family:var(--font-display);font-size:clamp(28px,5vw,46px);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-bottom:18px;color:var(--text)}
+.article-meta{font-size:13px;color:var(--text3)}
+article.article-body{background:var(--bg);position:relative;z-index:1}
+.article-body{padding:40px 0 80px;font-size:16px;line-height:1.85;color:var(--text2)}
+.article-body h2{font-family:var(--font-display);font-size:26px;font-weight:600;color:var(--text);letter-spacing:-.01em;margin:48px 0 18px}
+.article-body h3{font-family:var(--font-display);font-size:19px;font-weight:600;color:var(--text);margin:32px 0 12px}
+.article-body p{margin-bottom:18px}
+.article-body ul,.article-body ol{margin:0 0 18px 22px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--text);font-weight:600}
+.article-body a{color:var(--lime-text);text-decoration:none;border-bottom:1px solid rgba(77,106,0,.3)}
+.article-body a:hover{border-color:var(--lime-text)}
+.article-body a.btn-primary{border-bottom:none}
+.callout{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--lime);border-radius:var(--radius);padding:20px 24px;margin:28px 0;font-size:15px}
+.callout strong{color:var(--lime-text)}
+.divider{border:none;border-top:1px solid var(--border);margin:40px 0}
+.faq-section{margin-top:48px}
+.faq-item{border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:12px;background:var(--bg)}
+.faq-q{font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--text);margin-bottom:10px}
+.faq-a{font-size:15px;color:var(--text2);line-height:1.75}
+.cta-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px;text-align:center;margin-top:20px}
+.cta-box h3{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--text);margin-bottom:10px}
+.cta-box p{color:var(--text2);font-size:14px;margin-bottom:22px}
+.btn-primary{background:var(--lime);color:#141623;border:none;border-radius:var(--radius);padding:14px 28px;font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(200,241,53,.3)}
+footer{background:var(--bg);border-top:1px solid var(--border);padding:36px 0;position:relative;z-index:1}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:1000px;margin:0 auto;padding:0 24px}
+.footer-logo-sm{font-family:var(--font-display);font-size:15px;font-weight:700;display:flex;align-items:center;gap:7px;color:var(--text)}
+.footer-logo-sm span{color:var(--lime-text)}
+.footer-links-sm{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links-sm a{color:var(--text3);text-decoration:none;font-size:12px;transition:color .2s}
+.footer-links-sm a:hover{color:var(--lime-text)}
+.footer-cr{font-size:12px;color:var(--text3)}
+.compare-table{width:100%;border-collapse:collapse;margin:24px 0 28px;font-size:14px}
+.compare-table th{background:var(--surface2);color:var(--text);font-weight:700;padding:12px 16px;text-align:left;border:1px solid var(--border2)}
+.compare-table td{padding:11px 16px;border:1px solid var(--border);color:var(--text2);vertical-align:top}
+.compare-table tr:nth-child(even) td{background:var(--surface)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.badge-green{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;background:#e8f5e9;color:#2e7d32}
+.badge-yellow{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;background:#fff8e1;color:#e65100}
+.badge-red{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;background:#fdecea;color:#c62828}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<nav id="navbar" aria-label="Nawigacja główna">
+  <a href="../" class="nav-logo" aria-label="Integracje Biznesowe — strona główna"><div class="nav-logo-dot"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="4.5" fill="#06070d"/>
+        <circle cx="16" cy="5"  r="2.5" fill="#06070d"/>
+        <circle cx="6"  cy="26" r="2.5" fill="#06070d"/>
+        <circle cx="26" cy="26" r="2.5" fill="#06070d"/>
+        <line x1="16" y1="11.5" x2="16" y2="7.5"  stroke="#06070d" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="13" y1="19.5" x2="8"  y2="23.5" stroke="#06070d" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="19" y1="19.5" x2="24" y2="23.5" stroke="#06070d" stroke-width="2.5" stroke-linecap="round"/>
+      </svg></div>Integracje <span>Biznesowe</span></a>
+  <div class="nav-links">
+    <a href="../#usługi" class="nav-link">Usługi</a>
+    <a href="../#cennik" class="nav-link">Cennik</a>
+    <a href="../#oferta" class="nav-link">Oferta</a>
+    <a href="../#jak-dziala" class="nav-link">Jak działam</a>
+    <a href="../blog" class="nav-link">Blog</a>
+    <a href="../#kontakt" class="nav-link">Kontakt</a>
+  </div>
+  <a href="../#cennik" class="btn-nav">Zobacz cennik</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../#usługi" class="mobile-link">Usługi</a>
+  <a href="../#cennik" class="mobile-link">Cennik</a>
+  <a href="../#oferta" class="mobile-link">Oferta</a>
+  <a href="../#jak-dziala" class="mobile-link">Jak działam</a>
+  <a href="../blog" class="mobile-link">Blog</a>
+  <a href="../#kontakt" class="mobile-link">Kontakt</a>
+  <a href="../#cennik" class="mobile-link">Zobacz cennik →</a>
+</div>
+
+<header class="article-header">
+  <div class="container">
+    <a href="../blog" class="back-link">← Wróć do bloga</a>
+    <div class="article-tag">KSeF</div>
+    <h1 class="article-title">KSeF nie działa? Tryb offline24, awaria i co robić krok po kroku</h1>
+    <div class="article-meta">29 grudnia 2026 · 6 min czytania · <a href="../" style="color:inherit;border:none">Integracje Biznesowe</a></div>
+  </div>
+</header>
+
+<article class="article-body">
+  <div class="container">
+
+    <p><strong>KSeF nie działa z jednego z trzech powodów: problem masz u siebie, trwa planowana przerwa albo ministerstwo ogłosiło awarię.</strong> Od przyczyny zależy, ile masz czasu na dosłanie faktury: do następnego dnia roboczego albo 7 dni roboczych. W żadnym z tych przypadków nie musisz wstrzymywać sprzedaży.</p>
+
+    <p>Poniżej znajdziesz kolejność działań, porównanie czterech trybów i przykłady liczenia terminów. Zasady pochodzą ze stron Ministerstwa Finansów.</p>
+
+    <h2>KSeF nie działa: sprawdź to w 5 minut</h2>
+
+    <ol>
+      <li><strong>Otwórz status systemu.</strong> Ministerstwo udostępnia go pod adresem <a href="https://api-latarnia.ksef.mf.gov.pl/status" target="_blank" rel="noopener">Latarni KSeF</a>. Napis <em>AVAILABLE</em> oznacza, że system jest dostępny.</li>
+      <li><strong>Zajrzyj do komunikatów.</strong> Sprawdź <a href="https://ksef.podatki.gov.pl/komunikaty-techniczne" target="_blank" rel="noopener">komunikaty techniczne</a>. Nie każde utrudnienie widać w Latarni.</li>
+      <li><strong>Spróbuj inną drogą.</strong> Jeśli nie działa program do faktur, zaloguj się do Aplikacji Podatnika KSeF. Gdy tam wszystko gra, problem leży w programie albo w tokenie.</li>
+      <li><strong>Zmień przeglądarkę lub sieć.</strong> Internet z telefonu szybko pokaże, czy winne jest łącze w firmie.</li>
+      <li><strong>Zapisz godzinę i treść błędu.</strong> Przyda się w rozmowie z dostawcą programu.</li>
+    </ol>
+
+    <h2>Problem z logowaniem do KSeF: najczęstsze przyczyny</h2>
+
+    <p>Gdy Latarnia pokazuje, że system jest dostępny, szukaj przyczyny u siebie. Sprawdź po kolei:</p>
+
+    <ul>
+      <li><strong>Token stracił ważność albo ktoś go unieważnił.</strong> Program zgłasza wtedy błąd uwierzytelnienia. Wygeneruj nowy według instrukcji <a href="../blog/jak-wygenerowac-token-ksef-krok-po-kroku">jak wygenerować token KSeF</a>.</li>
+      <li><strong>Certyfikat KSeF wygasł.</strong> Jest ważny najwyżej 2 lata.</li>
+      <li><strong>Brakuje uprawnień.</strong> Logujesz się poprawnie, ale nie widzisz faktur firmy. Uprawnienie nadaje właściciel albo osoba, która zarządza dostępem.</li>
+      <li><strong>Wybrano zły NIP.</strong> Zdarza się osobom, które obsługują kilka firm.</li>
+      <li><strong>Nie działa Profil Zaufany lub bank.</strong> KSeF może być sprawny, a zawodzi samo potwierdzenie tożsamości. Spróbuj innej metody, na przykład mObywatela.</li>
+    </ul>
+
+    <p>Nie możesz znaleźć przyczyny? Infolinia Krajowej Administracji Skarbowej ma numer 22 330 03 30.</p>
+
+    <h2>Tryb offline24, niedostępność, awaria i awaria całkowita</h2>
+
+    <p>Nazwy brzmią podobnie, ale różnią się tym, kto ogłasza problem i ile masz czasu. Tryb offline24 wybierasz sam. Pozostałe zaczynają się od komunikatu ministerstwa.</p>
+
+    <div class="table-wrap"><table class="compare-table">
+      <thead><tr><th></th><th>Offline24</th><th>Niedostępność</th><th>Awaria (tryb awaryjny)</th><th>Awaria całkowita</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Kiedy</strong></td><td>brak internetu, problem z programem albo Twój wybór</td><td>planowane prace serwisowe</td><td>nieplanowana awaria systemu</td><td>sytuacja nadzwyczajna</td></tr>
+        <tr><td><strong>Kto ogłasza</strong></td><td>nikt, decydujesz sam</td><td>ministerstwo w BIP</td><td>ministerstwo w BIP i w programach</td><td>ministerstwo w mediach</td></tr>
+        <tr><td><strong>Termin dosłania</strong></td><td>następny dzień roboczy po wystawieniu</td><td>następny dzień roboczy po końcu przerwy</td><td>7 dni roboczych od końca awarii</td><td>nie dosyłasz</td></tr>
+        <tr><td><strong>Forma faktury</strong></td><td>plik według wzoru FA(3)</td><td>plik według wzoru FA(3)</td><td>plik według wzoru FA(3)</td><td>papier albo zwykły PDF</td></tr>
+        <tr><td><strong>Polski klient z NIP dostaje ją</strong></td><td>w KSeF, po dosłaniu</td><td>w KSeF, po dosłaniu</td><td>tak, jak się umówicie, także PDF-em z dwoma kodami QR</td><td>papierowo albo mailem</td></tr>
+        <tr><td><strong>Numer KSeF w przelewie od 2027</strong></td><td>tak, między czynnymi podatnikami VAT</td><td>tak, między czynnymi podatnikami VAT</td><td>nie</td><td>nie, faktura go nie ma</td></tr>
+      </tbody>
+    </table></div>
+
+    <p>Źródła: strony ministerstwa o <a href="https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/tryb-offline24/" target="_blank" rel="noopener">trybie offline24</a>, <a href="https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/tryb-offline-niedostepnosc-ksef/" target="_blank" rel="noopener">niedostępności</a> i <a href="https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/tryb-awaryjny/" target="_blank" rel="noopener">trybie awaryjnym</a> oraz <a href="https://www.biznes.gov.pl/pl/portal/004651" target="_blank" rel="noopener">poradnik na biznes.gov.pl</a>.</p>
+
+    <p><strong>Mój werdykt:</strong> gdy nie masz pewności, przyjmij offline24 i dosłanie następnego dnia roboczego. To najkrótszy termin, więc nie spóźnisz się w żadnym wariancie. Na 7 dni licz tylko wtedy, gdy widzisz oficjalny komunikat o awarii.</p>
+
+    <h2>Jak wystawić fakturę offline24 krok po kroku</h2>
+
+    <ol>
+      <li><strong>Wystaw fakturę w programie</strong> w trybie offline24. Datą wystawienia jest data wpisana na fakturze.</li>
+      <li><strong>Nie wysyłaj samego PDF-a polskiej firmie.</strong> W tym trybie odbiera ona fakturę w KSeF, gdy ją doślesz. Do tego czasu możesz jej dać potwierdzenie transakcji.</li>
+      <li><strong>Dodaj dwa kody QR</strong>, jeśli wydajesz fakturę przed dosłaniem, na przykład konsumentowi. Pierwszy ma napis OFFLINE, drugi CERTYFIKAT.</li>
+      <li><strong>Doślij fakturę</strong> najpóźniej następnego dnia roboczego.</li>
+      <li><strong>Sprawdź, czy dostała numer KSeF.</strong> Dopiero wtedy sprawa jest zamknięta.</li>
+    </ol>
+
+    <p>Drugi kod wymaga <strong>certyfikatu KSeF typu 2</strong>. Nie wygenerujesz go, gdy system nie działa, więc zrób to zawczasu w Aplikacji Podatnika. Certyfikat do logowania to osobny typ i go nie zastąpi.</p>
+
+    <h2>Jak liczyć terminy: dwa przykłady</h2>
+
+    <ul>
+      <li><strong>Brak internetu w piątek, 8 stycznia 2027.</strong> Wystawiasz fakturę w trybie offline24. Następny dzień roboczy to poniedziałek, 11 stycznia, i to jest ostatni dzień na dosłanie.</li>
+      <li><strong>Ogłoszona awaria kończy się w poniedziałek, 11 stycznia 2027.</strong> Liczysz 7 dni roboczych od wtorku. Faktury z czasu awarii dosyłasz do środy, 20 stycznia.</li>
+    </ul>
+
+    <p>Termin może się przesunąć. Jeśli przed dosłaniem faktury offline24 ministerstwo ogłosi awarię, masz 7 dni roboczych od jej zakończenia. Kolejna awaria w tym czasie sprawia, że liczysz od nowa.</p>
+
+    <div class="callout">
+      <strong>W skrócie:</strong> brak komunikatu oznacza offline24 i dosłanie następnego dnia roboczego. Komunikat o awarii daje 7 dni roboczych od jej końca. Po awarii całkowitej faktur nie dosyłasz.
+    </div>
+
+    <h2>Gdy czekasz na fakturę od dostawcy</h2>
+
+    <p>Awaria dotyka też faktur kosztowych. Dostawca mógł wystawić fakturę, ale nie zobaczysz jej w KSeF, dopóki jej nie dośle.</p>
+
+    <ul>
+      <li><strong>Offline24 i niedostępność:</strong> fakturę uznaje się za otrzymaną w dniu, w którym dostała numer KSeF. Poproś dostawcę o informację, kiedy ją dośle.</li>
+      <li><strong>Ogłoszona awaria:</strong> liczy się dzień, w którym faktycznie dostałeś fakturę, na przykład PDF-em. Zapisz tę datę dla księgowej.</li>
+      <li><strong>Po powrocie systemu:</strong> porównaj faktury z maila z tymi w KSeF. Ta sama faktura nie powinna trafić do kosztów dwa razy.</li>
+    </ul>
+
+    <h2>Przygotuj firmę, zanim KSeF przestanie działać</h2>
+
+    <ol>
+      <li><strong>Wygeneruj certyfikat KSeF typu 2</strong> i zapisz datę jego ważności w kalendarzu.</li>
+      <li><strong>Sprawdź program do faktur.</strong> Zapytaj dostawcę, czy obsługuje offline24 i sam dosyła faktury.</li>
+      <li><strong>Wyznacz jedną osobę</strong>, która sprawdza komunikaty i decyduje o trybie. W małej firmie to zwykle Ty.</li>
+      <li><strong>Przygotuj listę faktur do dosłania.</strong> Wystarczy arkusz z numerem, datą, trybem i terminem.</li>
+      <li><strong>Zrób próbę.</strong> Wystaw jedną prawdziwą fakturę w trybie offline24 i doślij ją tego samego dnia.</li>
+    </ol>
+
+    <h2>Czego nie robić podczas awarii</h2>
+
+    <ul>
+      <li><strong>Nie wystawiaj tej samej faktury drugi raz.</strong> Najpierw sprawdź, czy pierwsza nie dostała numeru KSeF. Duplikat trzeba potem korygować.</li>
+      <li><strong>Nie zakładaj awarii po jednym błędzie.</strong> Bez komunikatu ministerstwa nie masz 7 dni.</li>
+      <li><strong>Nie poprawiaj faktury, która nie ma jeszcze numeru.</strong> Korektę wystawisz dopiero po jego nadaniu.</li>
+      <li><strong>Nie licz na pamięć.</strong> Prowadź listę faktur do dosłania z datą i terminem.</li>
+    </ul>
+
+    <p>Kary pieniężne za błędy w KSeF zaczną obowiązywać w 2028 roku, ale terminy obowiązują już teraz. Więcej o tym piszę we wpisie <a href="../blog/ksef-2027-mikrofirmy-terminy-kary">KSeF od 2027 dla mikrofirm</a>.</p>
+
+    <h2>Jak to wygląda w praktyce: powiadomienie o awarii na telefon</h2>
+
+    <p>Status z Latarni może sprawdzać za Ciebie prosta automatyzacja. To pomysł na przepływ w n8n, który da się zbudować z kilku elementów:</p>
+
+    <ol>
+      <li>Co 15 minut przepływ pobiera status z Latarni KSeF.</li>
+      <li>Porównuje go z poprzednim. Bez zmiany nic nie robi.</li>
+      <li>Gdy status się zmieni, pobiera treść komunikatu.</li>
+      <li>Wysyła wiadomość na Telegram lub e-mail z podpowiedzią, który tryb zastosować.</li>
+      <li>Po zakończeniu awarii wylicza ostatni dzień na dosłanie faktur.</li>
+    </ol>
+
+    <p>Latarnia zwraca jeden z czterech statusów: dostępny, przerwa serwisowa, awaria albo awaria całkowita. Ma też ograniczenie. W październiku 2026 roku ministerstwo zapowiedziało <a href="https://ksef.podatki.gov.pl/komunikaty-techniczne/mozliwe-utrudnienia-w-dostepie-do-faktur-w-krajowym-systemie-e-faktur/" target="_blank" rel="noopener">możliwe utrudnienia w dostępie do faktur</a> w komunikatach technicznych. Według portalu PIT.pl w Latarni tej zapowiedzi nie było. Dlatego alert ułatwia pracę, ale nie zastępuje sprawdzenia komunikatów.</p>
+
+    <h2>Podsumowanie</h2>
+
+    <p>Gdy KSeF nie działa, sprawdź status, wybierz tryb i zapisz termin dosłania. Certyfikat typu 2 wygeneruj jeszcze dziś, póki system jest dostępny. Jeśli chcesz, żeby faktury kosztowe pobierały się same, zobacz, jak działa <a href="../ksef">automatyczne pobieranie faktur z KSeF</a>.</p>
+
+    <p><em>Stan na 29 grudnia 2026. Wpis ma charakter informacyjny. Swoją sytuację potwierdź z księgową albo doradcą podatkowym.</em></p>
+
+    <hr class="divider">
+
+    <div class="cta-box">
+      <h3>Chcesz mniej ręcznej pracy z KSeF?</h3>
+      <p>Zobacz, jak nowe faktury kosztowe mogą same trafiać na Twój e-mail.</p>
+      <a href="../ksef" class="btn-primary">Zobacz, jak to działa →</a>
+    </div>
+
+    <div class="faq-section">
+      <h2>FAQ — najczęstsze pytania</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">Co zrobić, gdy KSeF nie działa, a muszę wystawić fakturę?</div>
+        <div class="faq-a">Wystaw ją w trybie offline24 i doślij do KSeF najpóźniej następnego dnia roboczego. Nie potrzebujesz do tego komunikatu o awarii ani dowodu, że nie masz internetu.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Gdzie sprawdzić, czy KSeF ma awarię?</div>
+        <div class="faq-a">W Latarni KSeF, w komunikatach technicznych na ksef.podatki.gov.pl i w Biuletynie Informacji Publicznej Ministerstwa Finansów. Tryb awaryjny zaczyna się dopiero od oficjalnego komunikatu.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Ile mam czasu na dosłanie faktury po awarii KSeF?</div>
+        <div class="faq-a">7 dni roboczych od zakończenia awarii. Jeśli w tym czasie ministerstwo ogłosi kolejną awarię, termin liczysz od końca tej kolejnej.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Czym różni się tryb offline24 od trybu awaryjnego?</div>
+        <div class="faq-a">Offline24 wybierasz sam i masz czas do następnego dnia roboczego. Tryb awaryjny działa tylko po ogłoszeniu awarii przez ministerstwo i daje 7 dni roboczych od jej zakończenia.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Czy do wystawiania faktur offline potrzebny jest certyfikat KSeF?</div>
+        <div class="faq-a">Tak, jeśli wydajesz fakturę przed dosłaniem jej do KSeF. Drugi kod QR na takiej fakturze wymaga certyfikatu KSeF typu 2. Wygeneruj go wcześniej, bo podczas awarii tego nie zrobisz.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Czy po awarii całkowitej trzeba dosłać faktury do KSeF?</div>
+        <div class="faq-a">Nie. Faktur wystawionych w czasie awarii całkowitej nie przesyła się do KSeF. Możesz je wystawić na papierze albo w zwykłym PDF.</div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo-sm">Integracje <span>Biznesowe</span></div>
+    <div class="footer-links-sm">
+      <a href="../">Strona główna</a>
+      <a href="../blog">Blog</a>
+      <a href="../regulamin">Regulamin</a>
+      <a href="../polityka-prywatnosci">Polityka Prywatności</a>
+    </div>
+    <div class="footer-cr">© 2026 Integracje Biznesowe</div>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); mobileMenu.classList.toggle('open'); });
+document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => { hamburger.classList.remove('open'); mobileMenu.classList.remove('open'); }));
+</script>
+</body>
+</html>

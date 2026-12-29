@@ -31,6 +31,7 @@ Wszystkie ceny są cenami netto (do ceny dodajemy VAT). Obsługujemy klientów w
 ## Blog
 
 - [Blog](https://integracjebiznesowe.pl/blog)
+- [KSeF nie działa? Tryb offline24, awaria i co robić krok po kroku](https://integracjebiznesowe.pl/blog/ksef-nie-dziala-awaria-tryb-offline): Jak sprawdzić, czy to awaria, czy problem u Ciebie. Cztery tryby w jednej tabeli, terminy dosłania faktur z przykładami i błędy, których lepiej nie robić.
 - [KSeF od 2027 dla mikrofirm: co się zmienia i od kiedy kary](https://integracjebiznesowe.pl/blog/ksef-2027-mikrofirmy-terminy-kary): Od 1 stycznia 2027 znika limit 10 000 zł i każda faktura dla firmy trafia do KSeF. Kary dopiero od 2028. Co się zmienia, co zostaje i checklista na jeden dzień.
 - [n8n vs Make.com: które narzędzie wybrać do automatyzacji](https://integracjebiznesowe.pl/blog/n8n-vs-makecom-2025-ktore-narzedzie-wybrac-do-automatyzacji)
 - [Czym jest agent AI dla firmy: definicja, typy i zastosowania w MŚP](https://integracjebiznesowe.pl/blog/czym-jest-agent-ai-dla-firmy-definicja-typy-i-zastosowania-w-msp)
