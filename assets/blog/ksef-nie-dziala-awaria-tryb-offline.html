@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KSeF nie działa? Sprawdź, jak odróżnić awarię od problemu z logowaniem, co robić w trybie offline24 i jak przygotować firmę.">
+<meta name="keywords" content="ksef nie działa, ksef awaria, ksef problemy, ksef problem z logowaniem, tryb offline24, awaria ksef, co robić gdy ksef nie działa">
+<meta property="og:title" content="KSeF nie działa? Tryb offline24, awaria i co robić krok po kroku">
+<meta property="og:description" content="Gdy KSeF nie działa, liczy się szybka diagnoza i właściwy tryb działania.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://integracjebiznesowe.pl/blog/ksef-nie-dziala-awaria-tryb-offline">
+<meta property="og:image" content="https://integracjebiznesowe.pl/picture/og-image.png">
+<link rel="canonical" href="https://integracjebiznesowe.pl/blog/ksef-nie-dziala-awaria-tryb-offline">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "KSeF nie działa? Tryb offline24, awaria i co robić krok po kroku",
+      "description": "KSeF nie działa? Sprawdź, jak odróżnić awarię od problemu z logowaniem, co robić w trybie offline24 i jak przygotować firmę.",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Person",
+        "name": "Damian Podbielski"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Integracje Biznesowe",
+        "url": "https://integracjebiznesowe.pl/"
+      },
+      "mainEntityOfPage": "https://integracjebiznesowe.pl/blog/ksef-nie-dziala-awaria-tryb-offline",
+      "keywords": "ksef nie działa, ksef awaria, ksef problemy, ksef problem z logowaniem, tryb offline24, awaria ksef, co robić gdy ksef nie działa",
+      "inLanguage": "pl-PL"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Co zrobić, gdy KSeF nie działa i nie mogę się zalogować?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Najpierw sprawdź, czy problem dotyczy tylko Twojego konta, czy całego systemu. Otwórz KSeF na innym urządzeniu, zweryfikuj uprawnienia i porównaj sytuację z oficjalnymi komunikatami MF. Jeśli problem jest po stronie systemu, przejdź na procedurę awaryjną zgodną z aktualnymi zasadami."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak odróżnić awarię KSeF od problemu z przeglądarką?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jeśli błąd widzisz tylko u siebie, a inni mogą pracować, najpewniej problem leży lokalnie. Sprawdź inną przeglądarkę, urządzenie, sesję i uprawnienia. Awaria zwykle dotyczy większej liczby użytkowników lub występuje po stronie usługi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy tryb offline24 można stosować zawsze, gdy KSeF ma problem?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nie zakładaj tego bez sprawdzenia aktualnych zasad Ministerstwa Finansów. Tryb offline24 ma określone reguły, a ich szczegóły mogą się zmieniać. Przed użyciem procedury zawsze sprawdź oficjalne komunikaty i własną instrukcję wewnętrzną."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak przygotować firmę na awarię KSeF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Najlepiej mieć prostą procedurę: kto sprawdza status, kto zapisuje zdarzenie, kto decyduje o przejściu na tryb awaryjny i kto potwierdza dosłanie dokumentów. Pomaga też monitoring statusu i alerty, żeby nie czekać na przypadkowe wykrycie problemu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy da się automatycznie monitorować status KSeF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak, można zbudować prosty monitoring w n8n lub Make.com i wysyłać alerty e-mail albo na Telegram. Taki system nie zastępuje oficjalnych komunikatów, ale przyspiesza reakcję i pomaga szybciej uruchomić plan awaryjny."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<title>KSeF nie działa? Tryb offline24, awaria i co robić krok po kroku | Integracje Biznesowe</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;--bg2:#f4f6fb;--surface:#f0f3fa;--surface2:#e8edf7;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.13);
+  --lime:#c8f135;--lime-dim:rgba(200,241,53,0.28);--lime-text:#4d6a00;
+  --text:#141623;--text2:#4a5577;--text3:#8896b8;
+  --radius:14px;--radius-sm:8px;--radius-lg:20px;
+  --font-display:'Plus Jakarta Sans',sans-serif;--font-body:'Inter',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg2);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,0,0,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.04) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse 100% 60% at 50% 0%,black,transparent);mask-image:radial-gradient(ellipse 100% 60% at 50% 0%,black,transparent)}
+section{position:relative;z-index:1}
+.container{max-width:760px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:68px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 max(24px,calc((100vw - 1000px)/2));transition:background .3s}
+nav.scrolled{background:rgba(255,255,255,.98)}
+.nav-logo{font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:32px;flex-shrink:0}
+.nav-logo-dot{width:28px;height:28px;border-radius:8px;background:var(--lime);display:flex;align-items:center;justify-content:center;font-size:15px}
+.nav-logo span{color:var(--lime-text)}
+.nav-links{display:flex;align-items:center;gap:4px;flex:1}
+.nav-link{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:var(--radius-sm);transition:all .2s}
+.nav-link:hover{color:var(--text);background:var(--surface2)}
+.btn-nav{background:var(--lime);color:#141623;border:none;border-radius:var(--radius-sm);padding:10px 22px;font-family:var(--font-body);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none;margin-left:auto;white-space:nowrap}
+.btn-nav:hover{transform:translateY(-1px);box-shadow:0 0 30px rgba(200,241,53,.3)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:5px;margin-left:auto}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(20px);z-index:999;padding:32px 24px;flex-direction:column;gap:8px}
+.mobile-menu.open{display:flex}
+.mobile-link{color:var(--text2);text-decoration:none;font-size:17px;font-weight:500;padding:12px 16px;border-radius:var(--radius);transition:all .2s}
+.mobile-link:hover{color:var(--text);background:var(--surface2)}
+@media(max-width:760px){.nav-links{display:none}.hamburger{display:flex}.btn-nav{display:none}}
+.article-header{padding:150px 0 40px;background:var(--bg);position:relative;z-index:1}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--text2);text-decoration:none;font-size:13px;font-weight:600;margin-bottom:28px;transition:color .2s}
+.back-link:hover{color:var(--lime-text)}
+.article-tag{display:inline-flex;align-items:center;gap:6px;background:var(--lime-dim);border:1px solid rgba(200,241,53,.2);color:var(--lime-text);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:20px}
+.article-title{font-family:var(--font-display);font-size:clamp(28px,5vw,46px);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-bottom:18px;color:var(--text)}
+.article-meta{font-size:13px;color:var(--text3)}
+article.article-body{background:var(--bg);position:relative;z-index:1}
+.article-body{padding:40px 0 80px;font-size:16px;line-height:1.85;color:var(--text2)}
+.article-body h2{font-family:var(--font-display);font-size:26px;font-weight:600;color:var(--text);letter-spacing:-.01em;margin:48px 0 18px}
+.article-body h3{font-family:var(--font-display);font-size:19px;font-weight:600;color:var(--text);margin:32px 0 12px}
+.article-body p{margin-bottom:18px}
+.article-body ul,.article-body ol{margin:0 0 18px 22px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--text);font-weight:600}
+.article-body a{color:var(--lime-text);text-decoration:none;border-bottom:1px solid rgba(77,106,0,.3)}
+.article-body a:hover{border-color:var(--lime-text)}
+.article-body a.btn-primary{border-bottom:none}
+.callout{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--lime);border-radius:var(--radius);padding:20px 24px;margin:28px 0;font-size:15px}
+.callout strong{color:var(--lime-text)}
+.divider{border:none;border-top:1px solid var(--border);margin:40px 0}
+.faq-section{margin-top:48px}
+.faq-item{border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:12px;background:var(--bg)}
+.faq-q{font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--text);margin-bottom:10px}
+.faq-a{font-size:15px;color:var(--text2);line-height:1.75}
+.cta-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px;text-align:center;margin-top:20px}
+.cta-box h3{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--text);margin-bottom:10px}
+.cta-box p{color:var(--text2);font-size:14px;margin-bottom:22px}
+.btn-primary{background:var(--lime);color:#141623;border:none;border-radius:var(--radius);padding:14px 28px;font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(200,241,53,.3)}
+footer{background:var(--bg);border-top:1px solid var(--border);padding:36px 0;position:relative;z-index:1}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:1000px;margin:0 auto;padding:0 24px}
+.footer-logo-sm{font-family:var(--font-display);font-size:15px;font-weight:700;display:flex;align-items:center;gap:7px;color:var(--text)}
+.footer-logo-sm span{color:var(--lime-text)}
+.footer-links-sm{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links-sm a{color:var(--text3);text-decoration:none;font-size:12px;transition:color .2s}
+.footer-links-sm a:hover{color:var(--lime-text)}
+.footer-cr{font-size:12px;color:var(--text3)}
+.compare-table{width:100%;border-collapse:collapse;margin:24px 0 28px;font-size:14px}
+.compare-table th{background:var(--surface2);color:var(--text);font-weight:700;padding:12px 16px;text-align:left;border:1px solid var(--border2)}
+.compare-table td{padding:11px 16px;border:1px solid var(--border);color:var(--text2);vertical-align:top}
+.compare-table tr:nth-child(even) td{background:var(--surface)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.badge-green{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;background:#e8f5e9;color:#2e7d32}
+.badge-yellow{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;background:#fff8e1;color:#e65100}
+.badge-red{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;background:#fdecea;color:#c62828}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<nav id="navbar" aria-label="Nawigacja główna">
+  <a href="../" class="nav-logo" aria-label="Integracje Biznesowe — strona główna"><div class="nav-logo-dot"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="4.5" fill="#06070d"/>
+        <circle cx="16" cy="5"  r="2.5" fill="#06070d"/>
+        <circle cx="6"  cy="26" r="2.5" fill="#06070d"/>
+        <circle cx="26" cy="26" r="2.5" fill="#06070d"/>
+        <line x1="16" y1="11.5" x2="16" y2="7.5"  stroke="#06070d" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="13" y1="19.5" x2="8"  y2="23.5" stroke="#06070d" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="19" y1="19.5" x2="24" y2="23.5" stroke="#06070d" stroke-width="2.5" stroke-linecap="round"/>
+      </svg></div>Integracje <span>Biznesowe</span></a>
+  <div class="nav-links">
+    <a href="../#usługi" class="nav-link">Usługi</a>
+    <a href="../#cennik" class="nav-link">Cennik</a>
+    <a href="../#oferta" class="nav-link">Oferta</a>
+    <a href="../#jak-dziala" class="nav-link">Jak działam</a>
+    <a href="../blog" class="nav-link">Blog</a>
+    <a href="../#kontakt" class="nav-link">Kontakt</a>
+  </div>
+  <a href="../#cennik" class="btn-nav">Zobacz cennik</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../#usługi" class="mobile-link">Usługi</a>
+  <a href="../#cennik" class="mobile-link">Cennik</a>
+  <a href="../#oferta" class="mobile-link">Oferta</a>
+  <a href="../#jak-dziala" class="mobile-link">Jak działam</a>
+  <a href="../blog" class="mobile-link">Blog</a>
+  <a href="../#kontakt" class="mobile-link">Kontakt</a>
+  <a href="../#cennik" class="mobile-link">Zobacz cennik →</a>
+</div>
+
+<header class="article-header">
+  <div class="container">
+    <a href="../blog" class="back-link">← Wróć do bloga</a>
+    <div class="article-tag">KSeF</div>
+    <h1 class="article-title">KSeF nie działa? Tryb offline24, awaria i co robić krok po kroku</h1>
+    <div class="article-meta">29 grudnia 2026 · 8 min czytania · <a href="../" style="color:inherit;border:none">Integracje Biznesowe</a></div>
+  </div>
+</header>
+
+<article class="article-body">
+  <div class="container">
+
+<p><strong>KSeF nie działa</strong> wtedy, gdy nie możesz się zalogować, wysłać faktury albo odebrać dokumentów i musisz szybko ustalić, czy to problem po Twojej stronie, awaria systemu, czy sytuacja wymagająca trybu offline. Dla małej firmy to ważne zwłaszcza wtedy, gdy faktury muszą wyjść na czas, a zespół nie ma zapasu na ręczne obejścia.</p>
+<p>Ten temat ma znaczenie dla właścicieli i menedżerów MŚP, którzy korzystają z KSeF samodzielnie albo przez biuro rachunkowe. Najwięcej problemów pojawia się przy logowaniu, wysyłce dokumentów i wtedy, gdy komunikaty są niejasne lub zmieniają się zasady postępowania.</p>
+<p>Jeśli chcesz uporządkować pracę z KSeF w firmie, zobacz też <a href="../ksef">naszą automatyzację KSeF</a> oraz wpis o tym, <a href="../blog/ksef-2027-mikrofirmy-terminy-kary">co zmienia się dla mikrofirm od 2027 roku</a>.</p>
+
+<h2>KSeF nie działa: najpierw sprawdź, co dokładnie szwankuje</h2>
+<p>Nie każdy komunikat oznacza awarię KSeF. Czasem problem leży w przeglądarce, certyfikacie, tokenie, konfiguracji konta albo po stronie integracji zewnętrznej. Zanim przejdziesz do planu awaryjnego, ustal, na którym etapie proces się zatrzymuje.</p>
+<ol>
+    <li>Sprawdź, czy problem dotyczy logowania, wystawiania faktur, odbioru dokumentów, czy pobierania statusu.</li>
+    <li>Otwórz KSeF w innej przeglądarce i na innym urządzeniu.</li>
+    <li>Zweryfikuj, czy masz aktualne uprawnienia do konta i poprawny sposób uwierzytelnienia.</li>
+    <li>Jeśli używasz integracji, sprawdź logi aplikacji, a nie tylko ekran użytkownika.</li>
+    <li>Porównaj problem z komunikatami MF i aktualnymi informacjami o dostępności systemu <a href="https://www.podatki.gov.pl/ksef/" target="_blank" rel="noopener">na stronie KSeF Ministerstwa Finansów</a>.</li>
+</ol>
+<p>Jeżeli błąd występuje tylko u Ciebie, najczęściej chodzi o dostęp, konfigurację lub sesję użytkownika. Jeżeli problem dotyczy wielu firm naraz, trzeba założyć awarię lub ograniczenia po stronie systemu.</p>
+
+<h2>Jak rozpoznać: problem z logowaniem, awaria czy tryb offline24</h2>
+<p>Różnica jest praktyczna, bo od niej zależy kolejny krok. Problem z logowaniem zwykle dotyczy dostępu użytkownika. Awaria oznacza, że system nie działa poprawnie szerzej. Tryb offline24 jest natomiast zaplanowanym sposobem postępowania, gdy wystawianie dokumentów w czasie niedostępności systemu ma odbyć się poza bieżącą wysyłką do KSeF.</p>
+<ul>
+    <li><strong>Problem z logowaniem</strong> — nie możesz wejść do systemu, ale inni użytkownicy mogą pracować.</li>
+    <li><strong>Awaria KSeF</strong> — system nie odpowiada lub odrzuca operacje po stronie usługi.</li>
+    <li><strong>Tryb offline24</strong> — przygotowujesz dokument, a wysyłkę i dosłanie wykonujesz zgodnie z aktualnymi zasadami MF [SPRAWDŹ: aktualne wymagania i terminy dla trybu offline24].</li>
+</ul>
+<div class="callout"><strong>W skrócie:</strong> najpierw ustal, czy problem jest u Ciebie, w integracji, czy po stronie KSeF. Dopiero potem wybieraj awaryjny sposób działania.</div>
+<p>Jeśli masz w firmie kilka osób lub kilka źródeł faktur, rozdziel odpowiedzialność. Jedna osoba sprawdza dostęp, druga komunikaty MF, a trzecia przygotowuje dokumenty do wysyłki później. Taki podział skraca czas reakcji.</p>
+
+<h2>KSeF awaria: co robić krok po kroku</h2>
+<p>Gdy KSeF przestaje działać, najważniejsza jest kolejność działań. Dzięki temu nie powielasz błędów i nie gubisz dokumentów.</p>
+<ol>
+    <li>Potwierdź zakres problemu: logowanie, wysyłka, odbiór, pobieranie UPO albo integracja.</li>
+    <li>Sprawdź status po swojej stronie: internet, przeglądarka, uprawnienia, ważność danych uwierzytelniających.</li>
+    <li>Zweryfikuj komunikaty MF i oficjalne informacje o dostępności KSeF.</li>
+    <li>Jeśli system jest niedostępny, przejdź na procedurę awaryjną zgodną z aktualnymi zasadami.</li>
+    <li>Zapisz godzinę zdarzenia, zakres problemu i listę dokumentów, których dotyczy zdarzenie.</li>
+    <li>Po przywróceniu działania sprawdź, czy wszystkie faktury zostały wysłane i czy masz potwierdzenia.</li>
+</ol>
+<p>W praktyce warto mieć prostą checklistę dla pracownika, który pierwszy widzi błąd. Bez niej pojawia się chaos, a każda minuta opóźnienia zwiększa ryzyko pomyłki przy późniejszym dosyłaniu dokumentów.</p>
+<p>Jeśli chcesz ograniczyć ręczne sprawdzanie statusu, dobrze działa prosty monitoring integracji i powiadomienia e-mail lub komunikator. Właśnie na tym opiera się część automatyzacji KSeF, którą opisujemy w ofercie <a href="../ksef">wdrożenia KSeF</a>.</p>
+
+<h2>Tryb offline24, tryb awaryjny i awaria całkowita</h2>
+<div class="table-wrap">
+    <table class="compare-table">
+        <thead>
+            <tr>
+                <th>Opcja</th>
+                <th>Kiedy się pojawia</th>
+                <th>Co robisz</th>
+                <th>Ograniczenia</th>
+                <th>Dla kogo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Tryb offline24</td>
+                <td>Gdy system jest niedostępny lub występują problemy z bieżącą wysyłką</td>
+                <td>Przygotowujesz dokument, a wysyłkę wykonujesz później zgodnie z zasadami MF [SPRAWDŹ: terminy i kolejność działań]</td>
+                <td>Wymaga znajomości aktualnych zasad i kontroli terminów</td>
+                <td>Firmy, które chcą działać bez przestoju przy niedostępności systemu</td>
+            </tr>
+            <tr>
+                <td>Tryb awaryjny</td>
+                <td>Gdy trzeba kontynuować pracę mimo problemów z dostępnością KSeF</td>
+                <td>Dokumentujesz sprzedaż i przygotowujesz dane do późniejszego wysłania</td>
+                <td>Wymaga procedury wewnętrznej i pilnowania uzupełnienia danych</td>
+                <td>Firmy z powtarzalną sprzedażą i prostym obiegiem dokumentów</td>
+            </tr>
+            <tr>
+                <td>Awaria całkowita</td>
+                <td>Gdy system lub integracja nie działa i nie ma możliwości bieżącej obsługi</td>
+                <td>Wstrzymujesz operacje zależne od systemu albo przechodzisz na plan ręczny</td>
+                <td>Największe ryzyko opóźnień i braków w dokumentacji</td>
+                <td>Każda firma, która nie ma alternatywnego procesu</td>
+            </tr>
+            <tr>
+                <td>Brak reakcji</td>
+                <td>Gdy problem zostaje bez diagnozy</td>
+                <td>Czekasz, aż system sam wróci</td>
+                <td>Największe ryzyko błędów, zaległości i chaosu</td>
+                <td>Nikogo nie powinno być to rozwiązaniem</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<p>Wybierz tryb offline24 lub procedurę awaryjną wtedy, gdy masz jasno opisaną ścieżkę i wiesz, kto odpowiada za dosłanie dokumentów. Jeśli problem jest jednorazowy i lokalny, lepiej zacząć od diagnostyki technicznej. Jeśli system ma szerszą niedostępność, procedura awaryjna jest rozsądniejsza niż ręczne improwizowanie.</p>
+
+<h2>Najczęstsze błędy przy KSeF problemy i awarii</h2>
+<p>Najczęściej firmy nie przegrywają z samą awarią, tylko z brakiem procedury. Ktoś nie wie, gdzie sprawdzić status, ktoś inny nie zapisuje czasu błędu, a jeszcze ktoś wysyła fakturę drugi raz.</p>
+<ul>
+    <li>Brak jednej osoby odpowiedzialnej za decyzję o przejściu na tryb awaryjny.</li>
+    <li>Brak listy dokumentów, których dotyczył błąd.</li>
+    <li>Ignorowanie komunikatów z logów integracji.</li>
+    <li>Próby wielokrotnej wysyłki bez sprawdzenia przyczyny błędu.</li>
+    <li>Brak ponownej weryfikacji po przywróceniu działania systemu.</li>
+</ul>
+<p>Jeśli masz biuro rachunkowe, ustal z nim z góry, kto i kiedy reaguje na awarię. W praktyce najlepiej działa prosty schemat: firma zgłasza problem, ktoś sprawdza status, ktoś dokumentuje zdarzenie, a ktoś potwierdza dosłanie po powrocie systemu.</p>
+<p>To także dobry moment, by uporządkować procesy wokół faktur, a nie tylko reagować na pojedynczy błąd. Jeśli temat porządkujesz szerzej, przyda się też wpis o tym, <a href="../blog/automatyzacja-procesow-biznesowych-od-czego-zaczac">od czego zacząć automatyzację procesów biznesowych</a>.</p>
+
+<h2>Jak to wygląda w praktyce</h2>
+<p>W firmie można ustawić prosty monitoring statusu KSeF w n8n. Workflow może cyklicznie sprawdzać źródło informacji o dostępności systemu, porównywać wynik z poprzednim odczytem i wysyłać alert na Telegram, gdy status się zmieni.</p>
+<p>Przepływ może wyglądać tak: harmonogram uruchamia scenariusz, węzeł HTTP pobiera status, warunek sprawdza, czy pojawił się błąd lub niedostępność, a następnie wysyłany jest komunikat do osoby odpowiedzialnej. Jeśli stan wróci do normy, można wysłać drugie powiadomienie.</p>
+<p><strong>[DO UZUPEŁNIENIA: zrzut ekranu workflow n8n z monitoringiem statusu KSeF]</strong></p>
+<p><strong>[DO UZUPEŁNIENIA: przykład wiadomości alertowej na Telegram]</strong></p>
+<p><strong>[DO UZUPEŁNIENIA: lista pól, które chcesz logować w bazie lub arkuszu]</strong></p>
+<p>Taki układ nie naprawia KSeF, ale skraca czas reakcji i pozwala szybciej przejść na procedurę awaryjną. To szczególnie przydatne, gdy wiele osób w firmie nie śledzi ręcznie komunikatów.</p>
+
+<h2>Podsumowanie</h2>
+<p>Gdy <strong>KSeF nie działa</strong>, najpierw zidentyfikuj zakres problemu, potem sprawdź oficjalne komunikaty i dopiero wybierz tryb działania. W firmie najlepiej sprawdza się prosta procedura, bo ogranicza chaos i zmniejsza ryzyko pomyłek.</p>
+<p>Jeśli chcesz przygotować firmę na takie sytuacje, zobacz <a href="../ksef">wdrożenie KSeF</a> i sprawdź, czy da się uporządkować monitoring, alerty oraz obieg dokumentów bez ręcznego pilnowania każdego błędu.</p>
+
+    <hr class="divider">
+
+    <div class="cta-box">
+      <h3>Chcesz mieć plan na awarię KSeF?</h3>
+      <p>Zobacz, jak możemy uporządkować monitoring, alerty i obieg dokumentów w Twojej firmie.</p>
+      <a href="../ksef" class="btn-primary">Sprawdź KSeF →</a>
+    </div>
+
+    <div class="faq-section">
+      <h2>FAQ — najczęstsze pytania</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">Co zrobić, gdy KSeF nie działa i nie mogę się zalogować?</div>
+        <div class="faq-a">Najpierw sprawdź, czy problem dotyczy tylko Twojego konta, czy całego systemu. Otwórz KSeF na innym urządzeniu, zweryfikuj uprawnienia i porównaj sytuację z oficjalnymi komunikatami MF. Jeśli problem jest po stronie systemu, przejdź na procedurę awaryjną zgodną z aktualnymi zasadami.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Jak odróżnić awarię KSeF od problemu z przeglądarką?</div>
+        <div class="faq-a">Jeśli błąd widzisz tylko u siebie, a inni mogą pracować, najpewniej problem leży lokalnie. Sprawdź inną przeglądarkę, urządzenie, sesję i uprawnienia. Awaria zwykle dotyczy większej liczby użytkowników lub występuje po stronie usługi.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Czy tryb offline24 można stosować zawsze, gdy KSeF ma problem?</div>
+        <div class="faq-a">Nie zakładaj tego bez sprawdzenia aktualnych zasad Ministerstwa Finansów. Tryb offline24 ma określone reguły, a ich szczegóły mogą się zmieniać. Przed użyciem procedury zawsze sprawdź oficjalne komunikaty i własną instrukcję wewnętrzną.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Jak przygotować firmę na awarię KSeF?</div>
+        <div class="faq-a">Najlepiej mieć prostą procedurę: kto sprawdza status, kto zapisuje zdarzenie, kto decyduje o przejściu na tryb awaryjny i kto potwierdza dosłanie dokumentów. Pomaga też monitoring statusu i alerty, żeby nie czekać na przypadkowe wykrycie problemu.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Czy da się automatycznie monitorować status KSeF?</div>
+        <div class="faq-a">Tak, można zbudować prosty monitoring w n8n lub Make.com i wysyłać alerty e-mail albo na Telegram. Taki system nie zastępuje oficjalnych komunikatów, ale przyspiesza reakcję i pomaga szybciej uruchomić plan awaryjny.</div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo-sm">Integracje <span>Biznesowe</span></div>
+    <div class="footer-links-sm">
+      <a href="../">Strona główna</a>
+      <a href="../blog">Blog</a>
+      <a href="../regulamin">Regulamin</a>
+      <a href="../polityka-prywatnosci">Polityka Prywatności</a>
+    </div>
+    <div class="footer-cr">© 2026 Integracje Biznesowe</div>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); mobileMenu.classList.toggle('open'); });
+document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => { hamburger.classList.remove('open'); mobileMenu.classList.remove('open'); }));
+</script>
+</body>
+</html>
