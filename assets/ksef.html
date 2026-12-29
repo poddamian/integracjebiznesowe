@@ -27,7 +27,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Czy do automatycznego pobierania faktur z KSeF potrzebny jest certyfikat?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Wystarczy token KSeF z uprawnieniem do przeglądania faktur, wygenerowany w Aplikacji Podatnika KSeF. Ministerstwo Finansów zdecydowało, że tokeny zostaną utrzymane bezterminowo."}},
+        {"@type": "Question", "name": "Czy do automatycznego pobierania faktur z KSeF potrzebny jest certyfikat?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Wystarczy token KSeF z uprawnieniem do przeglądania faktur, wygenerowany w Aplikacji Podatnika KSeF. Logowanie tokenem zostaje także po 2026 roku, ale sam token ma termin ważności. Tokeny utworzone przed 1 stycznia 2027 działają do 30 listopada 2027, a nowe najwyżej 365 dni, więc token trzeba co jakiś czas wymienić."}},
         {"@type": "Question", "name": "Jak często pobierane są faktury?", "acceptedAnswer": {"@type": "Answer", "text": "Domyślnie co 6 godzin. Każde uruchomienie pobiera tylko faktury, których jeszcze nie było, więc w pliku nie ma dubli."}},
         {"@type": "Question", "name": "Czy to działa z Comarch Optima, Enova albo SAP?", "acceptedAnswer": {"@type": "Answer", "text": "Plik CSV da się zaimportować do większości programów księgowych. Bezpośredni import do Comarch Optima, Comarch ERP XL, SAP lub Enova ustalamy osobno, przez plik albo API systemu."}},
         {"@type": "Question", "name": "Czy usługa księguje faktury?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Usługa pobiera faktury, sprawdza sprzedawcę i oznacza ryzyko. Decyzję o płatności i księgowaniu podejmuje księgowa lub osoba odpowiedzialna w firmie."}}
@@ -199,6 +199,9 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:36px 0;po
     <h2 id="wyniki">Gdzie trafiają wyniki</h2>
     <p>Domyślnie dostajesz <strong>e-mail z plikiem CSV</strong> na wskazany adres, np. swój albo biura rachunkowego. Plik ma kodowanie UTF-8, separator „;” i kwoty z przecinkiem, więc otwiera się poprawnie w Excelu i LibreOffice. Kolumny:</p>
     <p>nr KSeF · NIP sprzedawcy · sprzedawca · nr faktury · data wystawienia · netto · VAT · brutto · waluta · typ · ocena ryzyka · powód · data weryfikacji</p>
+    <div class="callout">
+      <strong>Numer KSeF do przelewu:</strong> od 1 stycznia 2027 w płatnościach między czynnymi podatnikami VAT podaje się numer KSeF faktury. Masz go w pierwszej kolumnie pliku, gotowy do skopiowania. Jeśli płacisz jednym przelewem za kilka faktur, potrzebujesz identyfikatora zbiorczego, którego ta usługa nie tworzy.
+    </div>
     <p>Zamiast albo obok e-maila wynik może trafić:</p>
     <ul>
       <li>do arkusza Google (każda faktura jako nowy wiersz),</li>
@@ -245,7 +248,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:36px 0;po
 
       <div class="faq-item">
         <div class="faq-q">Czy potrzebuję certyfikatu KSeF albo podpisu kwalifikowanego?</div>
-        <div class="faq-a">Nie. Wystarczy token KSeF z uprawnieniem do przeglądania faktur. Ministerstwo Finansów pierwotnie planowało wycofanie tokenów z końcem 2026 roku, ale zdecydowało, że zostaną utrzymane bezterminowo.</div>
+        <div class="faq-a">Nie. Wystarczy token KSeF z uprawnieniem do przeglądania faktur. Logowanie tokenem zostaje także po 2026 roku, ale sam token ma termin ważności. Tokeny utworzone przed 1 stycznia 2027 działają do 30 listopada 2027, a nowe najwyżej 365 dni, więc token trzeba co jakiś czas wymienić.</div>
       </div>
 
       <div class="faq-item">

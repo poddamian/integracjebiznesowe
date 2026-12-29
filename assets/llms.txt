@@ -8,7 +8,7 @@ Wszystkie ceny są cenami netto (do ceny dodajemy VAT). Obsługujemy klientów w
 
 - [Automatyczne pobieranie faktur zakupowych z KSeF](https://integracjebiznesowe.pl/ksef): Co robi usługa: co 6 godzin loguje się do API KSeF 2.0 (token KSeF z uprawnieniem do odczytu faktur), pobiera nowe faktury kosztowe (te, w których firma jest nabywcą), sprawdza sprzedawcę w Białej Liście VAT i oznacza fakturę kolorem (zielony, żółty, czerwony).
 - [Co sprawdzamy na fakturze](https://integracjebiznesowe.pl/ksef#kontrola): status VAT sprzedawcy, wykreślenie z rejestru VAT, brak rachunku bankowego na Białej Liście, kwota brutto powyżej progu 15 000 zł (próg ustawiany przez klienta), możliwy duplikat faktury.
-- [Gdzie trafiają wyniki](https://integracjebiznesowe.pl/ksef#wyniki): plik CSV (kodowanie UTF-8, otwiera się w Excelu i LibreOffice) wysyłany jako załącznik e-maila na adres w domenie klienta albo wpis do arkusza. Możliwe też zapisy do folderu synchronizowanego (OneDrive, Google Drive) lub na serwer SFTP.
+- [Gdzie trafiają wyniki](https://integracjebiznesowe.pl/ksef#wyniki): plik CSV z numerem KSeF każdej faktury, potrzebnym do przelewów między czynnymi podatnikami VAT od 1 stycznia 2027 (kodowanie UTF-8, otwiera się w Excelu i LibreOffice) wysyłany jako załącznik e-maila na adres w domenie klienta albo wpis do arkusza. Możliwe też zapisy do folderu synchronizowanego (OneDrive, Google Drive) lub na serwer SFTP.
 - [Jak wygląda wdrożenie](https://integracjebiznesowe.pl/ksef#wdrozenie): Klient generuje token w aplikacji KSeF Ministerstwa Finansów (token widoczny tylko raz), podaje NIP i adres e-mail odbiorcy; my konfigurujemy workflow, testujemy na środowisku testowym KSeF i przełączamy na produkcję. Czas wdrożenia: około 14 dni.
 - [Cena](https://integracjebiznesowe.pl/ksef#cena): 4 000–6 000 zł netto jednorazowo (zadatek 30%, reszta po odbiorze), 30 dni wsparcia. Utrzymanie: tylko serwer n8n, około 20–80 zł miesięcznie; API KSeF i Białej Listy VAT są bezpłatne.
 - Czego usługa nie robi: nie wystawia faktur, nie księguje w systemie ERP i nie zastępuje decyzji księgowej. Import do Comarch Optima, Comarch ERP XL, SAP lub Enova ustalamy osobno, najczęściej przez plik CSV albo API systemu.
@@ -16,8 +16,8 @@ Wszystkie ceny są cenami netto (do ceny dodajemy VAT). Obsługujemy klientów w
 ## Poradniki KSeF
 
 - [Jak pobrać faktury z KSeF – 3 sposoby](https://integracjebiznesowe.pl/blog/jak-pobrac-faktury-z-ksef-3-sposoby): Aplikacja Podatnika KSeF 2.0, program księgowy z integracją, automatyczne pobieranie przez API KSeF 2.0.
-- [Jak wygenerować token KSeF krok po kroku](https://integracjebiznesowe.pl/blog/jak-wygenerowac-token-ksef-krok-po-kroku): Tokeny → Generuj token, wybór uprawnień, bezpieczeństwo, token a certyfikat KSeF. Tokeny zostają utrzymane bezterminowo (decyzja MF).
-- [Jak sprawdzić kontrahenta na Białej Liście VAT automatycznie](https://integracjebiznesowe.pl/blog/jak-sprawdzic-kontrahenta-na-bialej-liscie-vat-automatycznie): bezpłatne API wl-api.mf.gov.pl, przykłady zapytań, limity (search: 100 zapytań dziennie po maks. 30 podmiotów).
+- [Jak wygenerować token KSeF krok po kroku](https://integracjebiznesowe.pl/blog/jak-wygenerowac-token-ksef-krok-po-kroku): Tokeny → Generuj token, wybór uprawnień, bezpieczeństwo, token a certyfikat KSeF. Logowanie tokenem zostaje po 2026 roku, ale tokeny mają termin ważności: utworzone przed 1 stycznia 2027 działają do 30 listopada 2027, nowe najwyżej 365 dni.
+- [Jak sprawdzić kontrahenta na Białej Liście VAT automatycznie](https://integracjebiznesowe.pl/blog/jak-sprawdzic-kontrahenta-na-bialej-liscie-vat-automatycznie): bezpłatne API wykazpodatnikowvat.mf.gov.pl/api (dawny adres wl-api.mf.gov.pl już nie działa), przykłady zapytań, limity (search: 100 zapytań dziennie po maks. 30 podmiotów).
 
 ## Oferta i cennik
 

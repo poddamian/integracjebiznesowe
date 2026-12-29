@@ -17,7 +17,7 @@
   "headline": "Jak wygenerować token KSeF krok po kroku",
   "description": "Instrukcja generowania tokena KSeF w Aplikacji Podatnika KSeF 2.0, wybór uprawnień, bezpieczeństwo i różnice między tokenem a certyfikatem KSeF.",
   "datePublished": "2026-11-08",
-  "dateModified": "2026-11-08",
+  "dateModified": "2026-12-29",
   "author": {"@type": "Person", "name": "Integracje Biznesowe"},
   "publisher": {"@type": "Organization", "name": "Integracje Biznesowe"},
   "mainEntityOfPage": "https://integracjebiznesowe.pl/blog/jak-wygenerowac-token-ksef-krok-po-kroku",
@@ -59,7 +59,7 @@
       "name": "Czy tokeny KSeF przestaną działać w 2027 roku?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nie. Ministerstwo Finansów pierwotnie planowało wycofanie tokenów z końcem 2026 roku, ale zdecydowało, że zostaną utrzymane bezterminowo."
+        "text": "Nie, logowanie tokenem działa także w 2027 roku. Token ma jednak termin ważności: utworzony przed 1 stycznia 2027 działa do 30 listopada 2027, a nowy najwyżej 365 dni."
       }
     },
     {
@@ -222,7 +222,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:36px 0;po
     </ul>
 
     <div class="callout">
-      <strong>Czy tokeny KSeF zostaną wycofane?</strong> Pierwotnie miały działać tylko do końca 2026 roku. Ministerstwo Finansów zmieniło jednak decyzję: tokeny <strong>zostaną utrzymane bezterminowo</strong> (informacja na ksef.podatki.gov.pl, w sekcji o certyfikatach KSeF). Jeśli gdzieś czytasz, że od 2027 roku zostaną tylko certyfikaty, to jest to nieaktualna informacja.
+      <strong>Czy tokeny KSeF zostaną wycofane?</strong> Nie, logowanie tokenem zostaje także po 2026 roku, ale tokeny dostały termin ważności (rozporządzenie z grudnia 2026, Dz.U. 2026 poz. 1771). Token utworzony <strong>przed 1 stycznia 2027</strong> działa do 30 listopada 2027. Token nowego typu, dostępny od 1 stycznia 2027, działa przez wybrany okres, <strong>najwyżej 365 dni</strong>, a bez podania okresu 90 dni. Tokeny dotychczasowego typu utworzone między 1 stycznia a 30 września 2027 działają 90 dni. Zapisz datę wygaśnięcia w kalendarzu, bo po niej integracja przestanie pobierać faktury.
     </div>
 
     <h2>Kto może wygenerować token</h2>
@@ -280,7 +280,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:36px 0;po
 
 
     <h2>Token czy certyfikat: porównanie</h2>
-    <div class="table-wrap"><table class="compare-table"><thead><tr><th></th><th>Token KSeF</th><th>Certyfikat KSeF</th></tr></thead><tbody><tr><td>Do czego</td><td>logowanie programu lub integracji w API</td><td>logowanie w API i wystawianie faktur w trybie offline</td></tr><tr><td>Ważność</td><td>bez terminu, do unieważnienia</td><td>maksymalnie 2 lata</td></tr><tr><td>Zakres</td><td>tylko zaznaczone uprawnienia</td><td>zgodnie z uprawnieniami właściciela</td></tr><tr><td>Kiedy wybrać</td><td>pobieranie faktur, prosta integracja</td><td>gdy potrzebujesz trybu offline albo program tego wymaga</td></tr></tbody></table></div>
+    <div class="table-wrap"><table class="compare-table"><thead><tr><th></th><th>Token KSeF</th><th>Certyfikat KSeF</th></tr></thead><tbody><tr><td>Do czego</td><td>logowanie programu lub integracji w API</td><td>logowanie w API i wystawianie faktur w trybie offline</td></tr><tr><td>Ważność</td><td>tokeny sprzed 2027 roku do 30 listopada 2027, nowe maksymalnie 365 dni</td><td>maksymalnie 2 lata</td></tr><tr><td>Zakres</td><td>tylko zaznaczone uprawnienia</td><td>zgodnie z uprawnieniami właściciela</td></tr><tr><td>Kiedy wybrać</td><td>pobieranie faktur, prosta integracja</td><td>gdy potrzebujesz trybu offline albo program tego wymaga</td></tr></tbody></table></div>
 
     <h2>Jakie uprawnienia zaznaczyć przy generowaniu tokena</h2>
     <p>Przy tworzeniu tokena wybierasz, co wolno zrobić programowi, który się nim posłuży. Zasada jest prosta: zaznacz tylko to, czego dana integracja naprawdę potrzebuje.</p>
@@ -335,7 +335,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:36px 0;po
 
       <div class="faq-item">
         <div class="faq-q">Czy tokeny KSeF przestaną działać w 2027 roku?</div>
-        <div class="faq-a">Nie. Ministerstwo Finansów pierwotnie planowało wycofanie tokenów z końcem 2026 roku, ale zdecydowało, że zostaną utrzymane bezterminowo.</div>
+        <div class="faq-a">Nie, logowanie tokenem działa także w 2027 roku. Token ma jednak termin ważności: utworzony przed 1 stycznia 2027 działa do 30 listopada 2027, a nowy najwyżej 365 dni.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Czy mogę mieć kilka tokenów KSeF jednocześnie?</div>
