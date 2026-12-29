@@ -17,7 +17,7 @@
   "headline": "Jak sprawdzić kontrahenta na Białej Liście VAT automatycznie",
   "description": "Bezpłatne API Białej Listy VAT Ministerstwa Finansów: zapytania, limity, odpowiedzi i automatyczna weryfikacja sprzedawców z faktur KSeF.",
   "datePublished": "2026-11-08",
-  "dateModified": "2026-11-08",
+  "dateModified": "2026-12-29",
   "author": {"@type": "Person", "name": "Integracje Biznesowe"},
   "publisher": {"@type": "Organization", "name": "Integracje Biznesowe"},
   "mainEntityOfPage": "https://integracjebiznesowe.pl/blog/jak-sprawdzic-kontrahenta-na-bialej-liscie-vat-automatycznie",
@@ -35,7 +35,7 @@
       "name": "Czy API Białej Listy VAT jest płatne?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nie. API Ministerstwa Finansów (wl-api.mf.gov.pl) jest bezpłatne i nie wymaga rejestracji ani klucza."
+        "text": "Nie. API Ministerstwa Finansów (wykazpodatnikowvat.mf.gov.pl/api) jest bezpłatne i nie wymaga rejestracji ani klucza."
       }
     },
     {
@@ -236,14 +236,14 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:36px 0;po
     <p>Na podatki.gov.pl jest bezpłatna wyszukiwarka wykazu. Wpisujesz NIP, REGON, KRS albo numer rachunku i widzisz status VAT oraz zarejestrowane rachunki. Wynik możesz zapisać jako potwierdzenie sprawdzenia. To dobre rozwiązanie przy pojedynczych przelewach, ale nie przy stałym strumieniu faktur.</p>
 
     <h2>Automatycznie: API Białej Listy VAT</h2>
-    <p>Ministerstwo Finansów udostępnia <strong>bezpłatne API</strong> pod adresem <code>wl-api.mf.gov.pl</code>. Nie wymaga rejestracji ani klucza – wystarczy zwykłe zapytanie HTTP. Najważniejsze metody:</p>
+    <p>Ministerstwo Finansów udostępnia <strong>bezpłatne API</strong> pod adresem <code>wykazpodatnikowvat.mf.gov.pl/api</code>. Dawny adres <code>wl-api.mf.gov.pl</code> był obsługiwany do 1 grudnia 2026 i już nie działa, więc starsze integracje trzeba przełączyć. Nie wymaga rejestracji ani klucza – wystarczy zwykłe zapytanie HTTP. Najważniejsze metody:</p>
     <ul>
       <li><strong>search</strong> – zwraca pełne dane podmiotu z wykazu (status VAT, rachunki, daty rejestracji i wykreślenia),</li>
       <li><strong>check</strong> – odpowiada tylko „tak/nie” na pytanie, czy dany rachunek jest przypisany do danego NIP-u.</li>
     </ul>
 
     <h3>Przykład: sprawdzenie jednego NIP-u</h3>
-<pre><code>GET https://wl-api.mf.gov.pl/api/search/nip/1234567890?date=2026-11-08</code></pre>
+<pre><code>GET https://wykazpodatnikowvat.mf.gov.pl/api/search/nip/1234567890?date=2026-11-08</code></pre>
     <p>Parametr <code>date</code> to dzień, na który chcesz znać stan wykazu – zwykle dzień przelewu. Skrócona odpowiedź:</p>
 <pre><code>{
   "result": {
@@ -262,11 +262,11 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:36px 0;po
 }</code></pre>
 
     <h3>Przykład: kilka NIP-ów w jednym zapytaniu</h3>
-<pre><code>GET https://wl-api.mf.gov.pl/api/search/nips/1234567890,9876543210?date=2026-11-08</code></pre>
+<pre><code>GET https://wykazpodatnikowvat.mf.gov.pl/api/search/nips/1234567890,9876543210?date=2026-11-08</code></pre>
     <p>Jedno zapytanie może dotyczyć <strong>do 30 podmiotów</strong> naraz.</p>
 
     <h3>Przykład: czy rachunek należy do kontrahenta</h3>
-<pre><code>GET https://wl-api.mf.gov.pl/api/check/nip/1234567890/bank-account/12345678901234567890123456?date=2026-11-08</code></pre>
+<pre><code>GET https://wykazpodatnikowvat.mf.gov.pl/api/check/nip/1234567890/bank-account/12345678901234567890123456?date=2026-11-08</code></pre>
     <p>Odpowiedź zawiera pole <code>accountAssigned</code> z wartością <code>TAK</code> albo <code>NIE</code>.</p>
 
     <h3>Limity zapytań</h3>
@@ -330,7 +330,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:36px 0;po
 
       <div class="faq-item">
         <div class="faq-q">Czy API Białej Listy VAT jest płatne?</div>
-        <div class="faq-a">Nie. API Ministerstwa Finansów (wl-api.mf.gov.pl) jest bezpłatne i nie wymaga rejestracji ani klucza.</div>
+        <div class="faq-a">Nie. API Ministerstwa Finansów (wykazpodatnikowvat.mf.gov.pl/api) jest bezpłatne i nie wymaga rejestracji ani klucza.</div>
       </div>
 
       <div class="faq-item">
