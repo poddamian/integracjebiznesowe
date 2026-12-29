@@ -197,29 +197,29 @@ nav{position:sticky;top:0;z-index:100;height:64px;background:rgba(255,255,255,0.
         <div class="payment-card">
           <div class="payment-card-title">Zamów wdrożenie</div>
           <div class="price-row">
-            <div class="price-label">Wartość rynkowa</div>
+            <div class="price-label">Cena wdrożenia</div>
             <div class="price-total" id="svcPriceDisplay"></div>
             <div class="price-range-hint" id="svcPriceHint"></div>
           </div>
           <div class="deposit-row">
-            <div class="deposit-label">Zadatek (30%) na start</div>
+            <div class="deposit-label">Zadatek (30%)</div>
             <div class="deposit-amount" id="depositDisplay">—</div>
           </div>
-          <p class="deposit-note">Wpłacasz zadatek, startuję z pracami. Resztę (70%) opłacasz po odbiorze — bez ryzyka.</p>
+          <p class="deposit-note">Najpierw e-mailem potwierdzam zakres i dokładną cenę. Po wpłacie zadatku zaczynam prace, a resztę (70%) płacisz po odbiorze.</p>
           <a id="payBtnStripe" href="#" class="pay-btn" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-            Zapłać zadatek — <span id="depositBtnAmount"></span>
+            <span id="payBtnLabel">Poproś o link do zadatku</span>
           </a>
           <div class="security-note">
             <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            Bezpieczna płatność · Stripe SSL
+            <span id="payNote">Link do płatności wysyłam e-mailem po ustaleniu ceny</span>
           </div>
           <hr class="pay-divider">
           <a id="payBtnEmail" href="mailto:biuro@integracjebiznesowe.pl" class="pay-btn-email">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Zamów e-mailem
+            Zadaj pytanie e-mailem
           </a>
-          <p class="pay-footer-note">Po e-mailu wyślę indywidualny link do płatności zadatku.</p>
+          <p class="pay-footer-note">Masz pytania? Napisz, odpowiem e-mailem.</p>
         </div>
       </div>
     </div>
@@ -455,12 +455,10 @@ var SERVICES = {
   document.getElementById('svcDesc').textContent = svc.desc;
 
   /* Price */
-  var mid = (svc.priceMin + svc.priceMax) / 2;
-  var deposit = Math.round(mid * 0.3);
-  document.getElementById('svcPriceDisplay').textContent = mid.toLocaleString('pl-PL') + ' zł';
-  document.getElementById('svcPriceHint').textContent = 'Zakres: ' + svc.priceMin.toLocaleString('pl-PL') + ' – ' + svc.priceMax.toLocaleString('pl-PL') + ' zł';
-  document.getElementById('depositDisplay').textContent = deposit.toLocaleString('pl-PL') + ' zł';
-  document.getElementById('depositBtnAmount').textContent = deposit.toLocaleString('pl-PL') + ' zł';
+  var depMin = Math.round(svc.priceMin * 0.3), depMax = Math.round(svc.priceMax * 0.3);
+  document.getElementById('svcPriceDisplay').textContent = 'od ' + svc.priceMin.toLocaleString('pl-PL') + ' zł';
+  document.getElementById('svcPriceHint').textContent = svc.priceMin.toLocaleString('pl-PL') + ' – ' + svc.priceMax.toLocaleString('pl-PL') + ' zł netto, zależnie od zakresu prac';
+  document.getElementById('depositDisplay').textContent = depMin.toLocaleString('pl-PL') + ' – ' + depMax.toLocaleString('pl-PL') + ' zł';
 
   /* Includes */
   var ul = document.getElementById('svcIncludes');
@@ -515,14 +513,16 @@ var SERVICES = {
   var stripeBtn = document.getElementById('payBtnStripe');
   if (svc.stripeLink && svc.stripeLink.indexOf('STRIPE_LINK') === -1) {
     stripeBtn.href = svc.stripeLink;
+    document.getElementById('payBtnLabel').textContent = 'Zapłać zadatek';
+    document.getElementById('payNote').textContent = 'Bezpieczna płatność przez Stripe';
   } else {
-    stripeBtn.href = 'mailto:biuro@integracjebiznesowe.pl?subject=' + encodeURIComponent('Zadatek — ' + svc.name) + '&body=' + encodeURIComponent('Dzień dobry,\n\nChciałbym wpłacić zadatek ' + deposit.toLocaleString('pl-PL') + ' zł za wdrożenie: ' + svc.name + '\n\nProszę o wystawienie linku płatniczego.\n\nPozdrawiam');
+    stripeBtn.href = 'mailto:biuro@integracjebiznesowe.pl?subject=' + encodeURIComponent('Zadatek — ' + svc.name) + '&body=' + encodeURIComponent('Dzień dobry,\n\nChcę zamówić wdrożenie: ' + svc.name + '\n\nProszę o potwierdzenie ceny i link do płatności zadatku (30%).\n\nPozdrawiam');
     stripeBtn.removeAttribute('target');
     stripeBtn.removeAttribute('rel');
   }
 
   var emailBtn = document.getElementById('payBtnEmail');
-  emailBtn.href = 'mailto:biuro@integracjebiznesowe.pl?subject=' + encodeURIComponent('Zamówienie — ' + svc.name) + '&body=' + encodeURIComponent('Dzień dobry,\n\nChciałbym zamówić wdrożenie: ' + svc.name + '\n\nProszę o kontakt w celu ustalenia szczegółów.\n\nPozdrawiam');
+  emailBtn.href = 'mailto:biuro@integracjebiznesowe.pl?subject=' + encodeURIComponent('Pytanie — ' + svc.name) + '&body=' + encodeURIComponent('Dzień dobry,\n\nMam pytanie o wdrożenie: ' + svc.name + '\n\n\n\nPozdrawiam');
 })();
 </script>
 </body>

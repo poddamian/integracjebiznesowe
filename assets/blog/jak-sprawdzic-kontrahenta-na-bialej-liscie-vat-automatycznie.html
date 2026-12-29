@@ -226,14 +226,15 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:36px 0;po
     <h2>Dlaczego warto sprawdzać kontrahentów</h2>
     <p>Najważniejszy powód jest finansowy. Jeśli zapłacisz za fakturę o wartości <strong>powyżej 15 000 zł brutto</strong> na rachunek, którego nie ma na Białej Liście, co do zasady:</p>
     <ul>
-      <li>nie zaliczysz tego wydatku do kosztów uzyskania przychodu,</li>
-      <li>możesz odpowiadać solidarnie ze sprzedawcą za jego zaległy VAT.</li>
+      <li>możesz odpowiadać solidarnie ze sprzedawcą za jego zaległy VAT z tej transakcji,</li>
+      <li>przy fakturach wystawionych do 31 grudnia 2026 nie zaliczysz też tego wydatku do kosztów uzyskania przychodu.</li>
     </ul>
+    <p>Od 2027 roku sankcja w kosztach znika, ale decyduje data wystawienia faktury, a nie data przelewu. Faktura z grudnia 2026 zapłacona w styczniu nadal podlega starym zasadom. Odpowiedzialność za VAT zostaje bez zmian.</p>
     <p>Skutków można uniknąć, składając zawiadomienie <strong>ZAW-NR</strong> do urzędu skarbowego w ciągu 7 dni od zlecenia przelewu – ale trzeba najpierw wiedzieć, że rachunku na liście nie było. Szczegóły zawsze warto potwierdzić z księgową.</p>
     <p>Drugi powód: status VAT. Sprzedawca wykreślony z rejestru albo niezarejestrowany jako podatnik VAT to sygnał ostrzegawczy przy odliczaniu VAT z jego faktury.</p>
 
     <h2>Ręcznie: wyszukiwarka Wykazu podatników VAT</h2>
-    <p>Na podatki.gov.pl jest bezpłatna wyszukiwarka wykazu. Wpisujesz NIP, REGON, KRS albo numer rachunku i widzisz status VAT oraz zarejestrowane rachunki. Wynik możesz zapisać jako potwierdzenie sprawdzenia. To dobre rozwiązanie przy pojedynczych przelewach, ale nie przy stałym strumieniu faktur.</p>
+    <p>Bezpłatna wyszukiwarka wykazu działa od 15 października 2026 pod adresem <a href="https://wykazpodatnikowvat.mf.gov.pl/" target="_blank" rel="noopener">wykazpodatnikowvat.mf.gov.pl</a>. Wpisujesz NIP, REGON, KRS albo numer rachunku i widzisz status VAT oraz zarejestrowane rachunki. Wynik możesz zapisać jako potwierdzenie sprawdzenia. To dobre rozwiązanie przy pojedynczych przelewach, ale nie przy stałym strumieniu faktur.</p>
 
     <h2>Automatycznie: API Białej Listy VAT</h2>
     <p>Ministerstwo Finansów udostępnia <strong>bezpłatne API</strong> pod adresem <code>wykazpodatnikowvat.mf.gov.pl/api</code>. Dawny adres <code>wl-api.mf.gov.pl</code> był obsługiwany do 1 grudnia 2026 i już nie działa, więc starsze integracje trzeba przełączyć. Nie wymaga rejestracji ani klucza – wystarczy zwykłe zapytanie HTTP. Najważniejsze metody:</p>
